@@ -13,7 +13,7 @@ That keeps responses instant when many people use it at once.
 
 ## Features
 
-* Single run, pressure sweep and IPD-model sweep modes
+* Compare modes: several gases, several pressures, or all six IPD models
 * ρ(T), h(T), cₚ(T) and species composition nᵢ(T) for all five gases
 * Six ionisation-potential-depression models (Stewart–Pyatt, Debye–Hückel,
   Ebeling, Ion-Sphere, Ecker–Kroll, Zaghloul)
@@ -21,7 +21,14 @@ That keeps responses instant when many people use it at once.
   integrals, 10 Pa – 100 MPa) and oxygen (stored DCS, 100 kPa)
 * Reference overlays: minplascalc, Murphy / Boulos tables,
   Vagnoni–Murphy–Ghedini Ar dataset, PPFM engine
-* CSV download of every computed case
+* CSV / ZIP download of every computed case
+* Responsive design: phones get a compact hero, a tap-to-open setup drawer
+  and touch-friendly charts; desktops get a side-by-side layout and a
+  **"Scan to open on your phone" QR code** built from the page's own URL
+  (override with the `PLASMIX_PUBLIC_URL` environment variable). Force a
+  layout with `?view=mobile` or `?view=desktop`.
+* Styled after the desktop design system (Corona v2.1, Slate & Paper) with
+  the bundled Alegreya Sans and Marcellus fonts in `static/fonts/`.
 
 ## Run locally
 
@@ -32,7 +39,8 @@ streamlit run app.py
 
 ## Deploy (Streamlit Community Cloud)
 
-1. Push this repository to GitHub (private is fine).
+1. Push this repository to GitHub (private is fine), here
+   `prof-faiz/PlasMix_Demo`.
 2. Go to <https://share.streamlit.io>, sign in with GitHub, choose
    **Create app → Deploy a public app from GitHub**.
 3. Repository: this repo · Branch: `main` · Main file: `app.py`.

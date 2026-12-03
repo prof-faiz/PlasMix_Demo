@@ -1,12 +1,45 @@
+# PlasMix Web - "Corona" Slate & Paper theme (mirrors design/tokens.py)
+
+[server]
+headless = true
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
 [theme]
 base = "light"
 primaryColor = "#2E5A87"
 backgroundColor = "#F5F6F8"
-secondaryBackgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EEF1F5"
 textColor = "#1F2733"
+linkColor = "#2E5A87"
+borderColor = "#DFE3EA"
+showWidgetBorder = true
+baseRadius = "0.7rem"
+baseFontSize = 17
+font = "Alegreya Sans, sans-serif"
+headingFont = "Marcellus, serif"
 
-[server]
-headless = true
+[[theme.fontFaces]]
+family = "Alegreya Sans"
+url = "app/static/fonts/AlegreyaSans-Regular.ttf"
+weight = 400
 
-[browser]
-gatherUsageStats = false
+[[theme.fontFaces]]
+family = "Alegreya Sans"
+url = "app/static/fonts/AlegreyaSans-Medium.ttf"
+weight = 500
+
+[[theme.fontFaces]]
+family = "Alegreya Sans"
+url = "app/static/fonts/AlegreyaSans-Bold.ttf"
+weight = 700
+
+[[theme.fontFaces]]
+family = "Marcellus"
+url = "app/static/fonts/Marcellus-Regular.ttf"
+weight = 400
