@@ -127,7 +127,7 @@ def poster(url: str) -> Image.Image:
     d = ImageDraw.Draw(img)
 
     mono = font("consola.ttf", 34)
-    d.text((W // 2, 150), "S C A N   T O   O P E N", font=mono, fill=EMBER,
+    d.text((W // 2, 150), "S C A N   A N D   F I N D   O U T", font=mono, fill=EMBER,
            anchor="mm")
     title = font("Marcellus-Regular.ttf", 190)
     tw_plas = d.textlength("Plas", font=title)
@@ -136,7 +136,7 @@ def poster(url: str) -> Image.Image:
     d.text((x0, 300), "Plas", font=title, fill=PAPER, anchor="lm")
     d.text((x0 + tw_plas, 300), "Mix", font=title, fill=EMBER, anchor="lm")
     sub = font("AlegreyaSans-Regular.ttf", 50)
-    d.text((W // 2, 440), "thermal plasma properties, 500 K to 100 000 K",
+    d.text((W // 2, 440), "what does a gas become at 100 000 kelvin?",
            font=sub, fill=MUTED, anchor="mm")
 
     code = draw_code(url, 1040)
