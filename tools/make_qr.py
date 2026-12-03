@@ -19,14 +19,14 @@ ROOT = Path(__file__).resolve().parents[1]
 FONTS = ROOT / "static" / "fonts"
 OUT = ROOT / "qr"
 
-BG = (10, 13, 18)
-PAPER = (246, 243, 238)
-INK = (14, 18, 26)
-EMBER = (255, 122, 69)
-ION = (110, 231, 255)
-ARGON = (163, 145, 255)
-EYE = (214, 72, 30)      # deep ember: still reads as 'dark' to scanners
-MUTED = (141, 152, 168)
+BG = (19, 18, 16)
+PAPER = (241, 236, 228)
+INK = (23, 22, 20)
+EMBER = (208, 122, 69)
+ION = (147, 174, 156)
+ARGON = (154, 139, 201)
+EYE = (176, 92, 46)      # deep copper: still reads as 'dark' to scanners
+MUTED = (140, 133, 122)
 
 
 def font(name: str, size: int) -> ImageFont.FreeTypeFont:
@@ -121,8 +121,7 @@ def poster(url: str) -> Image.Image:
     # warm furnace glow behind the card
     glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     gd = ImageDraw.Draw(glow)
-    gd.ellipse((180, 420, 1420, 1720), fill=EMBER + (70,))
-    gd.ellipse((700, 300, 1500, 1100), fill=ARGON + (55,))
+    gd.ellipse((180, 420, 1420, 1720), fill=EMBER + (38,))
     glow = glow.filter(ImageFilter.GaussianBlur(190))
     img.paste(glow, (0, 0), glow)
     d = ImageDraw.Draw(img)
@@ -137,7 +136,7 @@ def poster(url: str) -> Image.Image:
     d.text((x0, 300), "Plas", font=title, fill=PAPER, anchor="lm")
     d.text((x0 + tw_plas, 300), "Mix", font=title, fill=EMBER, anchor="lm")
     sub = font("AlegreyaSans-Regular.ttf", 50)
-    d.text((W // 2, 440), "what a gas becomes at 100 000 kelvin",
+    d.text((W // 2, 440), "thermal plasma properties, 500 K to 100 000 K",
            font=sub, fill=MUTED, anchor="mm")
 
     code = draw_code(url, 1040)
@@ -156,7 +155,7 @@ def poster(url: str) -> Image.Image:
     d.text((W // 2, card[3] + 110), short, font=font("consola.ttf", 46),
            fill=ION, anchor="mm")
     d.text((W // 2, card[3] + 190),
-           "Ar · H₂ · He · N₂ · O₂   ·   500 K → 100 000 K",
+           "Ar · H₂ · He · N₂ · O₂   ·   10 Pa → 100 MPa",
            font=font("AlegreyaSans-Medium.ttf", 44), fill=PAPER, anchor="mm")
 
     # emission-line strip along the bottom, like the title screen
