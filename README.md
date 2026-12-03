@@ -25,7 +25,7 @@ That keeps responses instant when many people use it at once.
 * Animated title screen: a live argon plasma (particles ionise and
   recombine following PlasMix's own electron fraction as the gas heats to
   30 000 K; touch or move the pointer to stir them). Skip it with `?skip=1`.
-* Responsive design: phones get a floating **Settings** bar that opens the
+* Responsive design: phones get a floating **Experiment** bar that opens the
   setup sheet and touch-friendly charts; desktops get a sticky control deck
   next to the results and an **"Open on phone"** QR code built from the
   page's own URL (override with the `PLASMIX_PUBLIC_URL` environment

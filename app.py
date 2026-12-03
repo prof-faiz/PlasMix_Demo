@@ -105,31 +105,32 @@ EMISSION = {
 THERMO = {
     # key: (title, frame, column, scale, symbol, unit, log_y, story)
     "density": ("Mass density", "nd", "rho_kg_m3", 1.0, "ρ", "kg m⁻³", True,
-                "Density falls with temperature. The shoulders mark "
-                "dissociation and ionisation, which add particles without "
-                "adding mass."),
+                "Hot gas thins out, but not smoothly: each shoulder is a "
+                "molecule splitting or an atom losing an electron, adding "
+                "particles without adding mass."),
     "enthalpy": ("Specific enthalpy", "h", "H_J_kg", 1e-6, "h", "MJ kg⁻¹",
                  False,
-                 "Energy stored per kilogram. The steep sections are where "
-                 "energy goes into breaking bonds and ionising rather than "
-                 "into raising the temperature."),
+                 "The energy each kilogram carries. Where the curve climbs "
+                 "steeply, heat is going into breaking bonds and freeing "
+                 "electrons rather than raising the temperature."),
     "cp": ("Heat capacity", "h", "Cp_J_kg_K", 1.0, "cₚ", "J kg⁻¹ K⁻¹", False,
-           "Each peak marks a reaction absorbing heat: dissociation for H₂, "
-           "N₂ and O₂, then the successive ionisation stages."),
+           "Read it like a diary: every peak is a reaction absorbing heat. "
+           "First dissociation (H₂, N₂, O₂), then each ionisation stage in "
+           "turn."),
 }
 TRANSPORT = {
     "viscosity": ("Viscosity", "μ",
-                  "Rises like an ordinary gas, then falls once the gas "
-                  "ionises, because Coulomb collisions between charged "
-                  "particles have large cross sections."),
+                  "Rises like any hot gas, then drops sharply once ions "
+                  "appear: charged particles collide over long range and "
+                  "scatter momentum quickly."),
     "thermal_conductivity": ("Thermal conductivity", "κ",
-                             "Peaks where dissociation or ionisation "
-                             "occurs, since particles carry reaction "
-                             "enthalpy as well as thermal energy."),
+                             "Bumps wherever the gas is reacting: "
+                             "particles carry reaction energy as well as "
+                             "heat."),
     "electrical_conductivity": ("Electrical conductivity", "σ",
-                                "Negligible until thermal ionisation "
-                                "starts, then rises by several orders of "
-                                "magnitude with the electron density."),
+                                "Practically an insulator until thermal "
+                                "ionisation begins, then climbs by orders "
+                                "of magnitude as free electrons appear."),
 }
 PROPS = {"Heat capacity": "cp", "Density": "density", "Enthalpy": "enthalpy",
          "Composition": "comp", "Viscosity": "viscosity",
@@ -356,32 +357,33 @@ def title_screen() -> None:
     with st.container(key="splash_bg"):
         components.html(splash_html(), height=10)
     with st.container(key="splash_fg"):
-        hint = ("Touch the screen to disturb the particles." if MOBILE else
-                "Move the cursor through them to disturb the particles.")
+        hint = ("Touch the screen to stir the gas." if MOBILE else
+                "Move the cursor through them to stir the gas.")
         st.markdown(
             "<div class='sp-eyebrow'>K1-MET · Plasma Bulk</div>"
             "<div class='sp-title'>Plas<em>Mix</em></div>"
-            "<div class='sp-tag'>Thermodynamic and transport properties "
-            "of thermal plasmas</div>"
-            "<div class='sp-lede'>Composition, density, enthalpy, heat "
-            "capacity, viscosity and conductivity of <b>argon, hydrogen, "
-            "helium, nitrogen and oxygen</b>, from 500 K to 100&#8239;000 K "
-            "and 10 Pa to 100 MPa.</div>",
+            "<div class='sp-tag'>What does a gas become at "
+            "100&#8239;000 kelvin?</div>"
+            "<div class='sp-lede'>Follow <b>argon, hydrogen, helium, "
+            "nitrogen and oxygen</b> as molecules split, atoms lose their "
+            "electrons and the gas turns into plasma. Composition, density, "
+            "enthalpy, heat capacity, viscosity and conductivity, from "
+            "500 K to 100&#8239;000 K.</div>",
             unsafe_allow_html=True)
-        if st.button("Open PlasMix", key="enter",
+        if st.button("Start exploring", key="enter",
                      icon=":material/arrow_forward:"):
             st.session_state["entered"] = True
             st.rerun()
         st.markdown(
-            "<div class='sp-hint'>In the background: argon at 1 atm, "
-            "ionising at the rate PlasMix computes as it is heated to "
-            f"30 000 K and cooled again. <span>{hint}</span>"
+            "<div class='sp-hint'>Behind this text: argon at 1 atm, heated "
+            "to 30 000 K and cooled again. Each dot loses its electron "
+            f"exactly when PlasMix says it should. <span>{hint}</span>"
             "</div>", unsafe_allow_html=True)
     qr = ""
     if not MOBILE and public_url():
         qr = (f"<div class='sp-qr'><div class='tile'>"
               f"{qr_svg(public_url())}</div>"
-              f"<div class='cap'>Open on your phone</div></div>")
+              f"<div class='cap'>Follow along on your phone</div></div>")
     st.markdown(f"{qr}<div class='sp-foot'>{escape(APP.author)} · "
                 f"K1-MET GmbH</div>", unsafe_allow_html=True)
 
@@ -460,11 +462,11 @@ def controls(prefix: str, d: dict) -> dict:
                 npts=int(npts), ipds=list(ipds), refs=bool(refs))
 
 
-@st.dialog("Settings", width="large")
+@st.dialog("Set up the experiment", width="large")
 def tune_dialog() -> None:
     new = controls("m_", st.session_state.get("run", DEFAULT_RUN))
-    if st.button("Apply", type="primary", key="apply", width="stretch",
-                 icon=":material/check:"):
+    if st.button("Show results", type="primary", key="apply", width="stretch",
+                 icon=":material/arrow_forward:"):
         st.session_state["run"] = new
         st.rerun()
 
@@ -626,8 +628,8 @@ else:
     left, results_area = st.columns([1, 2.75], gap="large")
     with left:
         with st.container(key="deck"):
-            st.markdown("<div class='dk-h'><b>Settings</b>"
-                        "<span>Results update as you change them.</span></div>",
+            st.markdown("<div class='dk-h'><b>The experiment</b>"
+                        "<span>Results follow every change.</span></div>",
                         unsafe_allow_html=True)
             st.session_state["run"] = controls("d_", DEFAULT_RUN)
     run = st.session_state["run"]
@@ -806,7 +808,7 @@ def render_thermo(prop, cases, label, style, multi) -> None:
 
 def ref_note(used: List[str]) -> None:
     if used:
-        st.markdown("<div class='cc-n'>Reference data (hollow markers): "
+        st.markdown("<div class='cc-n'>Hollow markers are published data: "
                     f"<b>{escape(', '.join(sorted(set(used))))}"
                     "</b>.</div>", unsafe_allow_html=True)
     elif run["refs"]:
@@ -828,10 +830,11 @@ def render_comp(cases, label, style) -> None:
                 pick = names[0]
         c = cases[names.index(pick)]
         nd, spec = c["nd"], c["spec"]
-        st.markdown(f"<div class='cc-t'>Composition of "
-                    f"{escape(spec.name.lower())}<sup>m⁻³</sup></div>"
-                    "<div class='cc-s'>Number density of each species. The "
-                    "dashed line is the electron density.</div>",
+        st.markdown(f"<div class='cc-t'>What {escape(spec.name.lower())} "
+                    f"is made of<sup>m⁻³</sup></div>"
+                    "<div class='cc-s'>Number density of every species. "
+                    "Molecules split, atoms give up electrons one at a time; "
+                    "the dashed line is the free electrons.</div>",
                     unsafe_allow_html=True)
         fig = new_fig("nᵢ  [m⁻³]", log_y=True)
         cols = [x for x in nd.columns if x.startswith("n_")]
@@ -858,10 +861,10 @@ def render_comp(cases, label, style) -> None:
         show(fig)
         ref_note(used)
     else:
-        st.markdown("<div class='cc-t'>Electron density nₑ(T)<sup>m⁻³</sup>"
-                    "</div><div class='cc-s'>Free-electron density for each "
-                    "case. Use <b>Gases</b> mode for the full species "
-                    "breakdown.</div>", unsafe_allow_html=True)
+        st.markdown("<div class='cc-t'>Free electrons nₑ(T)<sup>m⁻³</sup>"
+                    "</div><div class='cc-s'>How many electrons have broken "
+                    "free in each case. Switch to <b>Gases</b> mode for the "
+                    "full cast of species.</div>", unsafe_allow_html=True)
         fig = new_fig("nₑ  [m⁻³]", log_y=True)
         for c in cases:
             y = c["nd"]["n_e"].to_numpy(float)
@@ -936,7 +939,7 @@ def render_downloads(cases) -> None:
                             file_name="plasmix_results.zip",
                             mime="application/zip",
                             icon=":material/download:", key="dl")
-    with row.popover("Show table", icon=":material/table_rows:"):
+    with row.popover("See the numbers", icon=":material/table_rows:"):
         st.dataframe(tidy(cases[0]), height=300, hide_index=True,
                      width="stretch")
 
@@ -954,23 +957,23 @@ if MOBILE:
             f"<div class='mb-sum'>{escape(gases)}<small>"
             f"{escape(', '.join(fmt_p(p) for p in run['pressures']))} · "
             f"{temps}</small></div>", unsafe_allow_html=True)
-        if st.button("Settings", key="adjust", icon=":material/tune:"):
+        if st.button("Experiment", key="adjust", icon=":material/tune:"):
             tune_dialog()
 
 # ================================================================ about
 st.markdown(
     "<div class='hw'>"
     "<div class='a-rise d1'><small>01 · COMPOSITION</small>"
-    "<b>Gibbs free-energy minimisation</b><p>At every temperature PlasMix "
+    "<b>The gas finds its balance</b><p>At every temperature PlasMix "
     "minimises the Gibbs free energy over molecules, atoms, ions and "
     "electrons, using NIST energy levels and molecular partition "
     "functions.</p></div>"
     "<div class='a-rise d2'><small>02 · DENSE-PLASMA EFFECTS</small>"
-    "<b>Ionisation-potential depression</b><p>Neighbouring charges lower "
-    "the effective ionisation energy. Six IPD models, from Debye–Hückel to "
-    "Stewart–Pyatt, show how much this shifts the result.</p></div>"
+    "<b>Neighbours make ionising easier</b><p>In a crowd of charges the "
+    "ionisation energy drops. Six IPD models, from Debye–Hückel to "
+    "Stewart–Pyatt, show how much that shifts the answer.</p></div>"
     "<div class='a-rise d3'><small>03 · TRANSPORT</small>"
-    "<b>Chapman–Enskog transport</b><p>Chapman–Enskog theory "
+    "<b>Everything collides with everything</b><p>Chapman–Enskog theory "
     "turns collision integrals into viscosity and conductivities. Argon "
     "carries two branches so analytical and empirical integrals can be "
     "compared.</p></div></div>"

@@ -72,7 +72,7 @@ h1,h2,h3,h4{font-family:var(--serif)!important;font-weight:500!important;letter-
 .st-key-enter button p{font-size:1.1rem!important;font-weight:700!important;letter-spacing:.01em;
   color:#1B120C!important;}
 .st-key-enter button:hover{transform:translateY(-2px);background:#DB8956!important;}
-.sp-hint{font-size:.95rem;color:var(--muted);margin-top:1.3rem;max-width:34em;
+.sp-hint{font-size:.95rem;color:var(--muted);margin-top:1.3rem;max-width:36em;text-wrap:pretty;
   line-height:1.5;animation:fade 1.2s 1.8s both;}
 .sp-hint span{color:var(--ink2);}
 .sp-foot{position:fixed;left:2rem;bottom:1.4rem;font-size:.85rem;color:var(--muted);
