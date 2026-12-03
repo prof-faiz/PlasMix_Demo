@@ -1,0 +1,12 @@
+# Murphy 2001 - Table 5 - Nitrogen plasma at 100 kPa (1 atm)
+#
+# Source: A. B. Murphy, "Transport coefficients of hydrogen and argon-hydrogen
+#         plasmas", ~ or the corresponding nitrogen table from Murphy's series.
+# NOTE   : this file is a TEMPLATE.  Populate the rows below by transcribing
+#          values from Murphy's published table (see `misc/*.jpg` for the
+#          nitrogen scans, once legible).  Only the T_K column and the three
+#          thermodynamic columns (Density_kg_m3, Enthalpy_J_kg,
+#          SpecificHeat_J_kgK) are required for the benchmark overlay - the
+#          transport columns may be left blank (or omitted).
+#
+T_K,Density_kg_m3,Enthalpy_J_kg,SpecificHeat_J_kgK,Viscosity_Pa_s,ThermalCond_W_mK,ElectricalCond_S_m
