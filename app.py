@@ -67,20 +67,21 @@ SWEEP_P = {"100 Pa": 100.0, "1 kPa": 1e3, "10 kPa": 1e4, "1 atm": 101_325.0,
 MODES = ["Gases", "Pressures", "IPD models"]
 NAMES = {s.name: s.key for s in SPECIES if s.available}
 
-# Each gas glows in (a luminous take on) its own discharge colour.
-GLOW = {"Ar": "#A391FF", "H": "#FF6B8E", "He": "#FFC15E", "N": "#6FA8FF",
-        "O": "#4BE0A4"}
-# Palette for sweeps / composition that reads well on the dark canvas.
-PAL = ["#FF7A45", "#6EE7FF", "#FFC15E", "#A391FF", "#4BE0A4", "#FF6B8E",
-       "#6FA8FF", "#E8E3D9"]
-IPD_COL = dict(zip(IPD_MODELS, ["#FF7A45", "#6EE7FF", "#4BE0A4", "#A391FF",
-                                "#FFC15E", "#FF6B8E"]))
+# Each gas has a muted, print-style take on its discharge colour.
+GLOW = {"Ar": "#9A8BC9", "H": "#C96A70", "He": "#CFA24A", "N": "#6A8FBF",
+        "O": "#6FA585"}
+# Palette for sweeps / composition on the graphite canvas.
+COPPER, SAGE = "#D07A45", "#93AE9C"
+PAL = [COPPER, SAGE, "#CFA24A", "#9A8BC9", "#6FA585", "#C96A70",
+       "#6A8FBF", "#D8D1C5"]
+IPD_COL = dict(zip(IPD_MODELS, [COPPER, SAGE, "#6FA585", "#9A8BC9",
+                                "#CFA24A", "#C96A70"]))
 REF_STYLE = {  # style -> (colour, dash, hollow marker)
-    "minplascalc":       ("#AEB8C6", "dot", "triangle-up-open"),
-    "author":            ("#F2C48D", "dashdot", "triangle-down-open"),
-    "cross_fade":        ("#8FE3BD", "longdashdot", "square-open"),
-    "cross_fade_phenom": ("#5FB89A", "dot", "pentagon-open"),
-    "ppfm":              ("#E0A6FF", "dash", "diamond-open"),
+    "minplascalc":       ("#A9A398", "dot", "triangle-up-open"),
+    "author":            ("#D9B98A", "dashdot", "triangle-down-open"),
+    "cross_fade":        ("#9CC2A9", "longdashdot", "square-open"),
+    "cross_fade_phenom": ("#7FA68D", "dot", "pentagon-open"),
+    "ppfm":              ("#C3A3D6", "dash", "diamond-open"),
 }
 DASHES = ["solid", "dash", "dot", "dashdot", "longdash", "longdashdot"]
 BRANCH = {"Ar": ("analytical", "empirical"),
@@ -104,32 +105,31 @@ EMISSION = {
 THERMO = {
     # key: (title, frame, column, scale, symbol, unit, log_y, story)
     "density": ("Mass density", "nd", "rho_kg_m3", 1.0, "ρ", "kg m⁻³", True,
-                "Hot gas thins out. Watch for the shoulders: each one is a "
-                "molecule splitting or an atom losing an electron, which "
-                "adds particles without adding mass."),
+                "Density falls with temperature. The shoulders mark "
+                "dissociation and ionisation, which add particles without "
+                "adding mass."),
     "enthalpy": ("Specific enthalpy", "h", "H_J_kg", 1e-6, "h", "MJ kg⁻¹",
                  False,
-                 "How much energy each kilogram is holding. The steep climbs "
-                 "are where the gas spends energy breaking bonds and "
-                 "stripping electrons instead of just getting hotter."),
+                 "Energy stored per kilogram. The steep sections are where "
+                 "energy goes into breaking bonds and ionising rather than "
+                 "into raising the temperature."),
     "cp": ("Heat capacity", "h", "Cp_J_kg_K", 1.0, "cₚ", "J kg⁻¹ K⁻¹", False,
-           "The most revealing curve here. Every peak is a reaction soaking "
-           "up heat: first dissociation (for H₂, N₂, O₂), then the 1st, 2nd "
-           "… ionisation."),
+           "Each peak marks a reaction absorbing heat: dissociation for H₂, "
+           "N₂ and O₂, then the successive ionisation stages."),
 }
 TRANSPORT = {
     "viscosity": ("Viscosity", "μ",
-                  "Rises like any hot gas, then collapses once ions appear: "
-                  "long-range Coulomb collisions are very good at killing "
-                  "momentum."),
+                  "Rises like an ordinary gas, then falls once the gas "
+                  "ionises, because Coulomb collisions between charged "
+                  "particles have large cross sections."),
     "thermal_conductivity": ("Thermal conductivity", "κ",
-                             "Spikes wherever dissociation or ionisation "
-                             "happens: particles carry reaction energy as "
-                             "well as heat."),
+                             "Peaks where dissociation or ionisation "
+                             "occurs, since particles carry reaction "
+                             "enthalpy as well as thermal energy."),
     "electrical_conductivity": ("Electrical conductivity", "σ",
-                                "Zero until thermal ionisation sets in, "
-                                "then climbs by many orders of magnitude "
-                                "as free electrons appear."),
+                                "Negligible until thermal ionisation "
+                                "starts, then rises by several orders of "
+                                "magnitude with the electron density."),
 }
 PROPS = {"Heat capacity": "cp", "Density": "density", "Enthalpy": "enthalpy",
          "Composition": "comp", "Viscosity": "viscosity",
@@ -259,7 +259,7 @@ def spectrum_svg(key: str) -> str:
 
 
 @st.cache_data(show_spinner=False)
-def qr_svg(url: str, dark: str = "#0F141B") -> str:
+def qr_svg(url: str, dark: str = "#171614") -> str:
     import qrcode
     import qrcode.image.svg
     img = qrcode.make(url, image_factory=qrcode.image.svg.SvgPathImage,
@@ -356,32 +356,32 @@ def title_screen() -> None:
     with st.container(key="splash_bg"):
         components.html(splash_html(), height=10)
     with st.container(key="splash_fg"):
-        hint = ("touch the screen to stir them" if MOBILE else
-                "move your cursor through them")
+        hint = ("Touch the screen to disturb the particles." if MOBILE else
+                "Move the cursor through them to disturb the particles.")
         st.markdown(
             "<div class='sp-eyebrow'>K1-MET · Plasma Bulk</div>"
             "<div class='sp-title'>Plas<em>Mix</em></div>"
-            "<div class='sp-tag'>What does a gas become at "
-            "100&#8239;000 kelvin?</div>"
-            "<div class='sp-lede'>Heat <b>argon, hydrogen, helium, nitrogen "
-            "or oxygen</b> past the point where molecules fall apart and "
-            "electrons break free. PlasMix follows every step: density, "
-            "heat capacity, composition, viscosity and conductivity, from "
-            "500 K all the way to 100 000 K.</div>",
+            "<div class='sp-tag'>Thermodynamic and transport properties "
+            "of thermal plasmas</div>"
+            "<div class='sp-lede'>Composition, density, enthalpy, heat "
+            "capacity, viscosity and conductivity of <b>argon, hydrogen, "
+            "helium, nitrogen and oxygen</b>, from 500 K to 100&#8239;000 K "
+            "and 10 Pa to 100 MPa.</div>",
             unsafe_allow_html=True)
-        if st.button("Turn up the heat", key="enter",
-                     icon=":material/local_fire_department:"):
+        if st.button("Open PlasMix", key="enter",
+                     icon=":material/arrow_forward:"):
             st.session_state["entered"] = True
             st.rerun()
         st.markdown(
-            "<div class='sp-hint'>those glowing dots are argon at 1 atm, "
-            f"ionising exactly as PlasMix computes it. <span>{hint}</span>"
+            "<div class='sp-hint'>In the background: argon at 1 atm, "
+            "ionising at the rate PlasMix computes as it is heated to "
+            f"30 000 K and cooled again. <span>{hint}</span>"
             "</div>", unsafe_allow_html=True)
     qr = ""
     if not MOBILE and public_url():
         qr = (f"<div class='sp-qr'><div class='tile'>"
               f"{qr_svg(public_url())}</div>"
-              f"<div class='cap'>follow along on your phone</div></div>")
+              f"<div class='cap'>Open on your phone</div></div>")
     st.markdown(f"{qr}<div class='sp-foot'>{escape(APP.author)} · "
                 f"K1-MET GmbH</div>", unsafe_allow_html=True)
 
@@ -460,11 +460,11 @@ def controls(prefix: str, d: dict) -> dict:
                 npts=int(npts), ipds=list(ipds), refs=bool(refs))
 
 
-@st.dialog("Tune the experiment", width="large")
+@st.dialog("Settings", width="large")
 def tune_dialog() -> None:
     new = controls("m_", st.session_state.get("run", DEFAULT_RUN))
-    if st.button("Show me", type="primary", key="apply", width="stretch",
-                 icon=":material/arrow_forward:"):
+    if st.button("Apply", type="primary", key="apply", width="stretch",
+                 icon=":material/check:"):
         st.session_state["run"] = new
         st.rerun()
 
@@ -472,39 +472,34 @@ def tune_dialog() -> None:
 # ================================================================ charts
 def new_fig(ylabel: str, log_y: bool = False) -> go.Figure:
     axis = dict(showline=False, zeroline=False,
-                gridcolor="rgba(255,255,255,.06)", ticks="",
-                tickfont=dict(family=MONO, size=11, color="#7F8B9B"),
-                title_font=dict(family=SANS, size=14, color="#B7C1CE"),
+                gridcolor="rgba(237,230,218,.07)", ticks="",
+                tickfont=dict(family=MONO, size=11, color="#8C857A"),
+                title_font=dict(family=SANS, size=14, color="#BCB4A7"),
                 fixedrange=MOBILE, automargin=True)
     fig = go.Figure()
     fig.update_layout(
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family=SANS, color="#ECEFF3", size=13),
+        font=dict(family=SANS, color="#ECE6DC", size=13),
         hovermode="closest" if MOBILE else "x unified",
-        hoverlabel=dict(bgcolor="#151C26", bordercolor="#2B3544",
-                        font=dict(family=SANS, size=13, color="#ECEFF3")),
+        hoverlabel=dict(bgcolor="#1E1D1A", bordercolor="#3A3732",
+                        font=dict(family=SANS, size=13, color="#ECE6DC")),
         xaxis=dict(title="temperature  T  [K]", **axis),
         yaxis=dict(title=ylabel, type="log" if log_y else "linear",
                    exponentformat="power", **axis),
         dragmode=False if MOBILE else "zoom",
-        modebar=dict(bgcolor="rgba(0,0,0,0)", color="#566172",
-                     activecolor="#FF7A45"),
+        modebar=dict(bgcolor="rgba(0,0,0,0)", color="#5F5950",
+                     activecolor=COPPER),
         transition=dict(duration=450, easing="cubic-in-out"),
     )
     if not MOBILE:
         fig.update_xaxes(showspikes=True, spikemode="across",
-                         spikecolor="rgba(255,255,255,.25)", spikethickness=1,
+                         spikecolor="rgba(237,230,218,.25)", spikethickness=1,
                          spikedash="dot")
     return fig
 
 
-def add_line(fig, x, y, name, color, dash="solid", width=2.5, unit="",
-             glow=True) -> None:
-    if glow and dash == "solid":
-        fig.add_trace(go.Scatter(x=x, y=y, mode="lines", hoverinfo="skip",
-                                 showlegend=False,
-                                 line=dict(color=color, width=width + 7),
-                                 opacity=0.13))
+def add_line(fig, x, y, name, color, dash="solid", width=2.4,
+             unit="") -> None:
     fig.add_trace(go.Scatter(
         x=x, y=y, name=name, mode="lines",
         line=dict(color=color, dash=dash, width=width),
@@ -521,7 +516,7 @@ def add_refs(fig, curves, tmin, tmax, suffix="", unit="") -> List[str]:
         n = int(m.sum())
         if n < 2:
             continue
-        col, dash, sym = REF_STYLE.get(c.style, ("#AEB8C6", "dot",
+        col, dash, sym = REF_STYLE.get(c.style, ("#A9A398", "dot",
                                                  "circle-open"))
         name = f"{c.label}{suffix}"
         used.append(c.label)
@@ -583,13 +578,13 @@ def show(fig: go.Figure) -> None:
             margin=dict(l=4, r=8, t=26, b=legend_px + 6),
             legend=dict(orientation="h", yref="container", y=0.0,
                         yanchor="bottom", xanchor="left", x=0.0,
-                        font=dict(size=12.5, color="#B7C1CE"), itemwidth=30))
+                        font=dict(size=12.5, color="#BCB4A7"), itemwidth=30))
     else:
         fig.update_layout(
             height=max(520, 150 + 24 * n),
             margin=dict(l=8, r=8, t=30, b=8),
             legend=dict(orientation="v", x=1.01, xanchor="left", y=1.0,
-                        yanchor="top", font=dict(size=13, color="#B7C1CE"),
+                        yanchor="top", font=dict(size=13, color="#BCB4A7"),
                         bgcolor="rgba(0,0,0,0)", itemclick="toggle",
                         itemdoubleclick="toggleothers"))
     st.plotly_chart(fig, width="stretch", key="main_chart",
@@ -622,7 +617,7 @@ else:
         with top_r.container(key="qr_pop"), st.popover(
                 "Open on phone", icon=":material/smartphone:",
                 width="stretch"):
-            st.markdown(f"<div style='background:#F6F3EE;border-radius:14px;"
+            st.markdown(f"<div style='background:#F1ECE4;border-radius:14px;"
                         f"padding:12px'>{qr_svg(url)}</div>"
                         f"<div class='cc-n' style='text-align:center;"
                         f"margin-top:.5rem'>{escape(url)}</div>",
@@ -631,8 +626,8 @@ else:
     left, results_area = st.columns([1, 2.75], gap="large")
     with left:
         with st.container(key="deck"):
-            st.markdown("<div class='dk-h'><b>Control deck</b>"
-                        "<span>changes apply instantly</span></div>",
+            st.markdown("<div class='dk-h'><b>Settings</b>"
+                        "<span>Results update as you change them.</span></div>",
                         unsafe_allow_html=True)
             st.session_state["run"] = controls("d_", DEFAULT_RUN)
     run = st.session_state["run"]
@@ -786,7 +781,7 @@ def render_thermo(prop, cases, label, style, multi) -> None:
     for c in cases:
         df = c["nd"] if frame == "nd" else c["h"]
         add_line(fig, df["T_K"], df[col] * scale, label(c), unit=unit,
-                 glow=len(cases) <= 6, **style(c))
+                 **style(c))
     if prop == "cp" and run["mode"] == "Gases" and len(cases) <= 2:
         for c in cases:
             annotate_cp(fig, c["h"]["T_K"].to_numpy(float),
@@ -811,8 +806,8 @@ def render_thermo(prop, cases, label, style, multi) -> None:
 
 def ref_note(used: List[str]) -> None:
     if used:
-        st.markdown("<div class='cc-n'>Faint curves with hollow markers are "
-                    f"published data: <b>{escape(', '.join(sorted(set(used))))}"
+        st.markdown("<div class='cc-n'>Reference data (hollow markers): "
+                    f"<b>{escape(', '.join(sorted(set(used))))}"
                     "</b>.</div>", unsafe_allow_html=True)
     elif run["refs"]:
         st.markdown("<div class='cc-n'>No published reference covers these "
@@ -833,11 +828,11 @@ def render_comp(cases, label, style) -> None:
                 pick = names[0]
         c = cases[names.index(pick)]
         nd, spec = c["nd"], c["spec"]
-        st.markdown(f"<div class='cc-t'>What {escape(spec.name.lower())} is "
-                    f"made of<sup>m⁻³</sup></div><div class='cc-s'>Number "
-                    "density of every species. Molecules split, atoms lose "
-                    "electrons one at a time; the dashed cyan line is the "
-                    "free electrons.</div>", unsafe_allow_html=True)
+        st.markdown(f"<div class='cc-t'>Composition of "
+                    f"{escape(spec.name.lower())}<sup>m⁻³</sup></div>"
+                    "<div class='cc-s'>Number density of each species. The "
+                    "dashed line is the electron density.</div>",
+                    unsafe_allow_html=True)
         fig = new_fig("nᵢ  [m⁻³]", log_y=True)
         cols = [x for x in nd.columns if x.startswith("n_")]
         peak = max(float(nd[x].max()) for x in cols)
@@ -850,7 +845,7 @@ def render_comp(cases, label, style) -> None:
                 continue
             y = np.where(y >= floor, y, np.nan)
             if x == "n_e":
-                add_line(fig, nd["T_K"], y, "e⁻", "#6EE7FF", dash="dash",
+                add_line(fig, nd["T_K"], y, "e⁻", SAGE, dash="dash",
                          width=2.4, unit="m⁻³")
             else:
                 add_line(fig, nd["T_K"], y, ion_label(x),
@@ -863,15 +858,15 @@ def render_comp(cases, label, style) -> None:
         show(fig)
         ref_note(used)
     else:
-        st.markdown("<div class='cc-t'>Free electrons nₑ(T)<sup>m⁻³</sup>"
-                    "</div><div class='cc-s'>How many electrons have broken "
-                    "free in each case. Switch to <b>Gases</b> mode for the "
-                    "full species breakdown.</div>", unsafe_allow_html=True)
+        st.markdown("<div class='cc-t'>Electron density nₑ(T)<sup>m⁻³</sup>"
+                    "</div><div class='cc-s'>Free-electron density for each "
+                    "case. Use <b>Gases</b> mode for the full species "
+                    "breakdown.</div>", unsafe_allow_html=True)
         fig = new_fig("nₑ  [m⁻³]", log_y=True)
         for c in cases:
             y = c["nd"]["n_e"].to_numpy(float)
             add_line(fig, c["nd"]["T_K"], np.where(y > 0, y, np.nan),
-                     label(c), unit="m⁻³", glow=len(cases) <= 6, **style(c))
+                     label(c), unit="m⁻³", **style(c))
         show(fig)
 
 
@@ -909,7 +904,7 @@ def render_transport(prop, tspecies) -> None:
     show(fig)
     ref_note(used)
     skipped = [by_key(k).name for k in run["species"] if k not in tspecies]
-    extra = (f" Transport isn't wired up yet for {', '.join(skipped)}."
+    extra = (f" Transport data are not yet available for {', '.join(skipped)}."
              if skipped else "")
     st.markdown("<div class='cc-n'>Solid = analytical / stored-DCS collision "
                 "integrals, dashed = empirical. "
@@ -941,7 +936,7 @@ def render_downloads(cases) -> None:
                             file_name="plasmix_results.zip",
                             mime="application/zip",
                             icon=":material/download:", key="dl")
-    with row.popover("Peek at the numbers", icon=":material/table_rows:"):
+    with row.popover("Show table", icon=":material/table_rows:"):
         st.dataframe(tidy(cases[0]), height=300, hide_index=True,
                      width="stretch")
 
@@ -959,23 +954,23 @@ if MOBILE:
             f"<div class='mb-sum'>{escape(gases)}<small>"
             f"{escape(', '.join(fmt_p(p) for p in run['pressures']))} · "
             f"{temps}</small></div>", unsafe_allow_html=True)
-        if st.button("Tune", key="adjust", icon=":material/tune:"):
+        if st.button("Settings", key="adjust", icon=":material/tune:"):
             tune_dialog()
 
 # ================================================================ about
 st.markdown(
     "<div class='hw'>"
     "<div class='a-rise d1'><small>01 · COMPOSITION</small>"
-    "<b>Let the gas find its balance</b><p>At every temperature PlasMix "
+    "<b>Gibbs free-energy minimisation</b><p>At every temperature PlasMix "
     "minimises the Gibbs free energy over molecules, atoms, ions and "
     "electrons, using NIST energy levels and molecular partition "
     "functions.</p></div>"
     "<div class='a-rise d2'><small>02 · DENSE-PLASMA EFFECTS</small>"
-    "<b>Neighbours make ionising easier</b><p>Crowded charges lower the "
-    "ionisation energy. Six IPD models, from Debye–Hückel to "
-    "Stewart–Pyatt, show how much that shifts the answer.</p></div>"
+    "<b>Ionisation-potential depression</b><p>Neighbouring charges lower "
+    "the effective ionisation energy. Six IPD models, from Debye–Hückel to "
+    "Stewart–Pyatt, show how much this shifts the result.</p></div>"
     "<div class='a-rise d3'><small>03 · TRANSPORT</small>"
-    "<b>Collide everything with everything</b><p>Chapman–Enskog theory "
+    "<b>Chapman–Enskog transport</b><p>Chapman–Enskog theory "
     "turns collision integrals into viscosity and conductivities. Argon "
     "carries two branches so analytical and empirical integrals can be "
     "compared.</p></div></div>"

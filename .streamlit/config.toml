@@ -12,12 +12,12 @@ toolbarMode = "minimal"
 
 [theme]
 base = "dark"
-primaryColor = "#FF7A45"
-backgroundColor = "#0A0D12"
-secondaryBackgroundColor = "#161D27"
-textColor = "#ECEFF3"
-linkColor = "#6EE7FF"
-borderColor = "#26303D"
+primaryColor = "#D07A45"
+backgroundColor = "#131210"
+secondaryBackgroundColor = "#1E1D1A"
+textColor = "#ECE6DC"
+linkColor = "#93AE9C"
+borderColor = "#34312C"
 showWidgetBorder = true
 baseRadius = "0.8rem"
 baseFontSize = 17
