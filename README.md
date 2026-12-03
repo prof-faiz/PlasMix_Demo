@@ -50,8 +50,14 @@ streamlit run app.py
    **Create app → Deploy a public app from GitHub**.
 3. Repository: this repo · Branch: `main` · Main file: `app.py`.
    Under *Advanced settings* choose Python 3.12.
-4. Optionally pick a custom subdomain (e.g. `plasmix.streamlit.app`), then
-   generate the QR code from that URL.
+4. In the app's *Settings → General*, set the custom subdomain to
+   `plasmix-demo` so the URL is `https://plasmix-demo.streamlit.app`; the
+   ready-made QR codes in `qr/` point there. If you choose another URL,
+   regenerate them:
+
+   ```powershell
+   python tools/make_qr.py https://your-name.streamlit.app
+   ```
 
 ## Layout
 
@@ -59,6 +65,7 @@ streamlit run app.py
 | --- | --- |
 | `app.py` | Streamlit front-end |
 | `ui/style.css`, `ui/splash.html` | Theme and title-screen animation |
+| `qr/`, `tools/make_qr.py` | Presentation QR codes and their generator |
 | `species.py`, `thermo_cache.py`, `transport_runner.py`, `references.py` | Copied unchanged from the desktop PlasMix |
 | `plasmix_tokens.py` | Copy of `design/tokens.py` (colours, app metadata) |
 | `cache/thermo/` | Precomputed thermodynamics: 5 species × 6 IPD models × 26 pressures |
