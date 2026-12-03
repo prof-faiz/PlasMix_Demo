@@ -22,13 +22,18 @@ That keeps responses instant when many people use it at once.
 * Reference overlays: minplascalc, Murphy / Boulos tables,
   Vagnoni–Murphy–Ghedini Ar dataset, PPFM engine
 * CSV / ZIP download of every computed case
-* Responsive design: phones get a compact hero, a tap-to-open setup drawer
-  and touch-friendly charts; desktops get a side-by-side layout and a
-  **"Scan to open on your phone" QR code** built from the page's own URL
-  (override with the `PLASMIX_PUBLIC_URL` environment variable). Force a
-  layout with `?view=mobile` or `?view=desktop`.
-* Styled after the desktop design system (Corona v2.1, Slate & Paper) with
-  the bundled Alegreya Sans and Marcellus fonts in `static/fonts/`.
+* Animated title screen: a live argon plasma (particles ionise and
+  recombine following PlasMix's own electron fraction as the gas heats to
+  30 000 K; touch or move the pointer to stir them). Skip it with `?skip=1`.
+* Responsive design: phones get a floating **Tune** bar that opens the
+  setup sheet and touch-friendly charts; desktops get a sticky control deck
+  next to the results and an **"Open on phone"** QR code built from the
+  page's own URL (override with the `PLASMIX_PUBLIC_URL` environment
+  variable). Force a layout with `?view=mobile` or `?view=desktop`.
+* Look: dark "plasma lab" theme, bundled Alegreya Sans and Marcellus
+  fonts in `static/fonts/`, plus Fraunces, JetBrains Mono and Caveat
+  loaded from Google Fonts in the visitor's browser. Styles live in
+  `ui/style.css`, the title-screen animation in `ui/splash.html`.
 
 ## Run locally
 
@@ -53,6 +58,7 @@ streamlit run app.py
 | Path | What it is |
 | --- | --- |
 | `app.py` | Streamlit front-end |
+| `ui/style.css`, `ui/splash.html` | Theme and title-screen animation |
 | `species.py`, `thermo_cache.py`, `transport_runner.py`, `references.py` | Copied unchanged from the desktop PlasMix |
 | `plasmix_tokens.py` | Copy of `design/tokens.py` (colours, app metadata) |
 | `cache/thermo/` | Precomputed thermodynamics: 5 species × 6 IPD models × 26 pressures |

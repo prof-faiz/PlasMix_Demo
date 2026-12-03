@@ -1,4 +1,4 @@
-# PlasMix Web - "Corona" Slate & Paper theme (mirrors design/tokens.py)
+# PlasMix Web - "plasma lab" dark theme (see ui/style.css)
 
 [server]
 headless = true
@@ -11,18 +11,18 @@ gatherUsageStats = false
 toolbarMode = "minimal"
 
 [theme]
-base = "light"
-primaryColor = "#2E5A87"
-backgroundColor = "#F5F6F8"
-secondaryBackgroundColor = "#EEF1F5"
-textColor = "#1F2733"
-linkColor = "#2E5A87"
-borderColor = "#DFE3EA"
+base = "dark"
+primaryColor = "#FF7A45"
+backgroundColor = "#0A0D12"
+secondaryBackgroundColor = "#161D27"
+textColor = "#ECEFF3"
+linkColor = "#6EE7FF"
+borderColor = "#26303D"
 showWidgetBorder = true
-baseRadius = "0.7rem"
+baseRadius = "0.8rem"
 baseFontSize = 17
 font = "Alegreya Sans, sans-serif"
-headingFont = "Marcellus, serif"
+headingFont = "Alegreya Sans, sans-serif"
 
 [[theme.fontFaces]]
 family = "Alegreya Sans"
